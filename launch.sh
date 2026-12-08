@@ -103,8 +103,8 @@ while true; do
     if echo "$OUTPUT" | grep -qiE \
       'TooManyRequests|too many requests|429'; then
       echo "Rate limited."
-      echo "Waiting 3 mins before retrying."
-      sleep 180
+      echo "Waiting 1 minute before retrying."
+      sleep 60
       break
     fi
 
@@ -114,6 +114,6 @@ while true; do
 
   echo
   echo "All availability domains exhausted."
-  echo "Waiting 180 seconds before another complete cycle."
-  sleep 180
+  echo "Waiting 1 minute before another complete cycle."
+  sleep 60
 done
