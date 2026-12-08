@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   restart:
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    if: ${{ contains(fromJSON('["failure", "cancelled", "timed_out"]'), github.event.workflow_run.conclusion) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -27,4 +27,5 @@ jobs:
       - name: Start another deployment attempt
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: gh workflow run retry.yml --ref main
