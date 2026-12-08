@@ -1,0 +1,30 @@
+
+name: Cottonfarm deployment watchdog
+
+on:
+  workflow_run:
+    workflows:
+      - Continuous cottonfarm deployment
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  restart:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Wait before restarting
+        run: sleep 15
+
+      - name: Start another deployment attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run retry.yml --ref main
