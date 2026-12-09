@@ -16,7 +16,7 @@ if you want to use this script, fork repository and create an oci api key and se
 
 after that enable github actions and run the workflow
 
-default configuration: 2 ocpus, 12 gb ram, 200 gb boot volume, made for frankfurt region.
+default configuration: 2 ocpus, 12 gb ram, 50 gb boot volume, made for frankfurt region.
 
 
 vibecoded with chat skibidi.
