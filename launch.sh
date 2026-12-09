@@ -78,7 +78,7 @@ while true; do
       --vnic-display-name "vnic-cottonfarm" \
       --hostname-label "cottonfarm" \
       --assign-private-dns-record true \
-      --boot-volume-size-in-gbs 200 \
+      --boot-volume-size-in-gbs 50 \
       --query 'data.id' \
       --raw-output 2>&1)
     STATUS=$?
