@@ -2,8 +2,6 @@
 name: Continuous cottonfarm deployment
 
 on:
-  schedule:
-    - cron: '0 */5 * * *'
   workflow_dispatch:
 
 permissions:
