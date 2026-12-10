@@ -26,6 +26,6 @@ jobs:
 
       - name: Start another deployment attempt
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
           GH_REPO: ${{ github.repository }}
         run: gh workflow run retry.yml --ref main
